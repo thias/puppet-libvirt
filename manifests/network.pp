@@ -77,6 +77,8 @@ define libvirt::network (
   $ip                 = undef,
   $ipv6               = undef,
   $mac                = undef,
+  $vlan               = undef,
+  $virtualport        = undef,
 ) {
 
   include ::libvirt::params
@@ -86,7 +88,7 @@ define libvirt::network (
     path        => '/bin:/usr/bin',
     user        => 'root',
     provider    => 'posix',
-    require     => Service[$::libvirt::params::libvirt_service],
+    require     => Service['libvirtd'],
     environment => ['LC_ALL=en_US.utf8', ],
   }
 
