@@ -71,6 +71,7 @@ define libvirt::network (
   Enum['present','defined','enabled','running','undefined','absent'] $ensure = 'present',
   Boolean $autostart          = false,
   $bridge             = undef,
+  $domain_name        = undef,
   $forward_mode       = undef,
   $forward_dev        = undef,
   $forward_interfaces = [],
