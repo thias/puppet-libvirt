@@ -72,11 +72,13 @@ define libvirt::network (
   Boolean $autostart          = false,
   $bridge             = undef,
   $forward_mode       = undef,
+  $virtualport        = false,
   $forward_dev        = undef,
   $forward_interfaces = [],
   $ip                 = undef,
   $ipv6               = undef,
   $mac                = undef,
+  $portgroups         = {},
 ) {
 
   include ::libvirt::params
